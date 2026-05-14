@@ -1,0 +1,240 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .section-label { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-bottom: 20px; }
+  .metric { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px 16px; }
+  .metric .label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .metric .value { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .metric .sub { font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px 20px; margin-bottom: 12px; }
+  .card-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .badge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+  .badge-teal { background: #E1F5EE; color: #0F6E56; }
+  .badge-amber { background: #FAEEDA; color: #854F0B; }
+  .badge-purple { background: #EEEDFE; color: #3C3489; }
+  .badge-coral { background: #FAECE7; color: #993C1D; }
+  .kpi-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .kpi-row:last-child { border-bottom: none; }
+  .kpi-name { font-size: 13px; color: var(--color-text-secondary); }
+  .kpi-val { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+  .kpi-note { font-size: 11px; color: var(--color-text-tertiary); }
+  .week-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+  .week-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; }
+  .week-card .week-title { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 8px; }
+  .week-card ul { list-style: none; }
+  .week-card ul li { font-size: 12px; color: var(--color-text-primary); padding: 3px 0; display: flex; align-items: flex-start; gap: 6px; }
+  .week-card ul li::before { content: "›"; color: var(--color-text-tertiary); flex-shrink: 0; }
+  .divider { height: 0.5px; background: var(--color-border-tertiary); margin: 20px 0; }
+  .insight-box { background: #EEEDFE; border-radius: var(--border-radius-md); padding: 12px 16px; }
+  .insight-text { font-size: 13px; color: #3C3489; line-height: 1.6; }
+  .tier-compare { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+  .tier-box { border-radius: var(--border-radius-md); padding: 12px; text-align: center; border: 0.5px solid var(--color-border-tertiary); }
+  .tier-box.highlight { border: 2px solid #534AB7; }
+  .tier-name { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .tier-dia { font-size: 18px; font-weight: 500; color: var(--color-text-primary); }
+  .tier-hour { font-size: 11px; color: var(--color-text-tertiary); }
+  .progress-row { margin-bottom: 10px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .progress-bar { height: 6px; background: var(--color-background-secondary); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; }
+</style>
+
+<div style="padding: 1.5rem 0;">
+  <h2 class="sr-only">1ヶ月目 TOPライバー行動指標ダッシュボード</h2>
+
+  <p class="section-label">目標ティア（データ根拠）</p>
+  <div class="tier-compare" style="margin-bottom: 20px;">
+    <div class="tier-box">
+      <div class="tier-name">1〜50時間</div>
+      <div class="tier-dia">15,489</div>
+      <div class="tier-hour">平均ダイヤ／月</div>
+    </div>
+    <div class="tier-box">
+      <div class="tier-name">50〜100時間</div>
+      <div class="tier-dia">499,961</div>
+      <div class="tier-hour">平均ダイヤ／月</div>
+    </div>
+    <div class="tier-box highlight" style="background: #EEEDFE;">
+      <div class="tier-name" style="color:#534AB7; font-weight:500;">🎯 目標：100〜150時間</div>
+      <div class="tier-dia" style="color:#26215C;">1,205,682</div>
+      <div class="tier-hour" style="color:#534AB7;">平均ダイヤ／月</div>
+    </div>
+  </div>
+
+  <p class="section-label">1ヶ月目の数値目標</p>
+  <div class="grid-4">
+    <div class="metric">
+      <div class="label">LIVE時間</div>
+      <div class="value">100h+</div>
+      <div class="sub">1日平均 3.3時間</div>
+    </div>
+    <div class="metric">
+      <div class="label">有効LIVE日数</div>
+      <div class="value">24日+</div>
+      <div class="sub">週6日配信</div>
+    </div>
+    <div class="metric">
+      <div class="label">新規フォロワー</div>
+      <div class="value">300+</div>
+      <div class="sub">1日10人ペース</div>
+    </div>
+    <div class="metric">
+      <div class="label">LIVE回数</div>
+      <div class="value">58回+</div>
+      <div class="sub">1日2回が理想</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-chart-bar" aria-hidden="true"></i> 主要KPI詳細</div>
+    <div class="kpi-row">
+      <div>
+        <div class="kpi-name">ダイヤ目標</div>
+        <div class="kpi-note">100〜150h tierの平均から逆算</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="kpi-val">450,000〜500,000</div>
+        <div class="kpi-note">1日 15,000ダイヤ</div>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div>
+        <div class="kpi-name">コメント獲得</div>
+        <div class="kpi-note">エンゲージメント率向上のため</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="kpi-val">10,000+</div>
+        <div class="kpi-note">1配信あたり170コメント</div>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div>
+        <div class="kpi-name">ギフター数</div>
+        <div class="kpi-note">ファン層の厚みをつくる</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="kpi-val">1,000+</div>
+        <div class="kpi-note">リピーター比率50%以上</div>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div>
+        <div class="kpi-name">LIVE Match参加</div>
+        <div class="kpi-note">新規リーチに有効</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="kpi-val">週3回+</div>
+        <div class="kpi-note">月12回以上</div>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div>
+        <div class="kpi-name">動画投稿</div>
+        <div class="kpi-note">フォロワー流入の獲得</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="kpi-val">週2〜3本</div>
+        <div class="kpi-note">月8〜12本</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label">週別ロードマップ</p>
+  <div class="week-grid" style="margin-bottom: 20px;">
+    <div class="week-card">
+      <div class="week-title"><span class="badge badge-teal">Week 1</span></div>
+      <ul>
+        <li>配信スタイルを固める</li>
+        <li>1日2〜3時間から開始</li>
+        <li>自己紹介・世界観づくり</li>
+        <li>コメントに全力返答</li>
+        <li>動画2本投稿</li>
+      </ul>
+    </div>
+    <div class="week-card">
+      <div class="week-title"><span class="badge badge-amber">Week 2</span></div>
+      <ul>
+        <li>1日3時間以上に引き上げ</li>
+        <li>LIVE Match初挑戦</li>
+        <li>マルチゲスト活用開始</li>
+        <li>リピーター把握・育成</li>
+        <li>動画2本投稿</li>
+      </ul>
+    </div>
+    <div class="week-card">
+      <div class="week-title"><span class="badge badge-purple">Week 3</span></div>
+      <ul>
+        <li>1日平均3.5時間へ</li>
+        <li>ピーク時間帯を確立</li>
+        <li>Top Gifterを意識した企画</li>
+        <li>LIVE Match週3回</li>
+        <li>動画3本投稿</li>
+      </ul>
+    </div>
+    <div class="week-card">
+      <div class="week-title"><span class="badge badge-coral">Week 4</span></div>
+      <ul>
+        <li>月計100h達成スパート</li>
+        <li>ギフターイベント企画</li>
+        <li>来月目標を設定</li>
+        <li>データ振り返り</li>
+        <li>動画3本投稿</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="section-label">参考：実績クリエイターから学ぶ</p>
+  <div class="grid-2">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title"><i class="ti ti-star" aria-hidden="true"></i> kaapii_wonderland（4月実績）</div>
+      <div class="kpi-row">
+        <span class="kpi-name">LIVE時間</span><span class="kpi-val">104時間</span>
+      </div>
+      <div class="kpi-row">
+        <span class="kpi-name">有効LIVE日数</span><span class="kpi-val">24日</span>
+      </div>
+      <div class="kpi-row">
+        <span class="kpi-name">ダイヤ</span><span class="kpi-val">2,608,922</span>
+      </div>
+      <div class="kpi-row">
+        <span class="kpi-name">LIVE回数</span><span class="kpi-val">38回</span>
+      </div>
+      <div class="kpi-row">
+        <span class="kpi-name">新規フォロワー</span><span class="kpi-val">389人</span>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title"><i class="ti ti-user" aria-hidden="true"></i> hanychaan143（2月実績）</div>
+      <div class="kpi-row">
+        <span class="kpi-name">LIVE時間</span><span class="kpi-val">111時間</span>
+      </div>
+      <div class="kpi-row">
+        <span class="kpi-name">有効LIVE日数</span><span class="kpi-val">20日</span>
+      </div>
+      <div class="kpi-row">
+        <span class="kpi-name">ダイヤ</span><span class="kpi-val">456,554</span>
+      </div>
+      <div class="kpi-row">
+        <span class="kpi-name">LIVE回数</span><span class="kpi-val">58回</span>
+      </div>
+      <div class="kpi-row">
+        <span class="kpi-name">新規フォロワー</span><span class="kpi-val">304人</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 16px;">
+    <div class="insight-box">
+      <div class="insight-text">
+        💡 <strong>初月の最重要インサイト</strong>：hanychaan143は1ヶ月目（入会95日だが参考）で111時間・58回配信という高頻度でスタート。kaapiiは104時間・24日の安定配信で250万ダイヤ超えを達成。<br>
+        → <strong>1日3〜4時間 × 週6日 × 1日1〜2回配信</strong>が最短でTOPに到達するための黄金パターン。
+      </div>
+    </div>
+  </div>
+</div>
